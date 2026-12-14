@@ -101,6 +101,37 @@ dependencies {
 	}
 }
 
+val fabricMinecraftRange: String = if (mod.hasProp("supported_to")) {
+	">=${mod.minecraftVersion} <=${mod.prop("supported_to")}"
+} else {
+	mod.minecraftVersion
+}
+
+val forgeMinecraftRange: String = if (mod.hasProp("supported_to")) {
+	"[${mod.minecraftVersion},${mod.prop("supported_to")}]"
+} else {
+	"[${mod.minecraftVersion}]"
+}
+
+tasks.named<ProcessResources>("processResources") {
+	inputs.property("fabricMinecraftRange", fabricMinecraftRange)
+	inputs.property("forgeMinecraftRange", forgeMinecraftRange)
+
+	filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
+		expand(
+			mapOf(
+				"id" to mod.id,
+				"version" to mod.version,
+				"name" to mod.name,
+				"description" to mod.description,
+				"group" to (project.group.toString()),
+				"fabricMinecraftRange" to fabricMinecraftRange,
+				"forgeMinecraftRange" to forgeMinecraftRange
+			)
+		)
+	}
+}
+
 loom {
 	if (mod.isForge) {
 		forge {

@@ -14,9 +14,9 @@ description = '''
 ${description}
 '''
 #? if >=26.3 {
-#iconFile = "icon.png"
+iconFile = "icon.png"
 #?} else {
-logoFile = "icon.png"
+#logoFile = "icon.png"
 #?}
 logoBlur = false
 
@@ -26,6 +26,6 @@ config = "${id}.mixins.json"
 [[dependencies.${id}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[${minecraftVersion},)"
+versionRange = "${forgeMinecraftRange}"
 ordering = "NONE"
 side = "CLIENT"

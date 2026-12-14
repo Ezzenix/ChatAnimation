@@ -18,7 +18,7 @@ clientSideOnly=true
 [[dependencies.${id}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[${minecraftVersion},)"
+versionRange = "${forgeMinecraftRange}"
 ordering = "NONE"
 side = "CLIENT"
 

@@ -25,6 +25,6 @@
 	],
 	"depends": {
 		"fabricloader": "*",
-		"minecraft": ">=${minecraftVersion}"
+		"minecraft": "${fabricMinecraftRange}"
 	}
 }
