@@ -61,10 +61,16 @@ public class ChatScreenMixin {
 
 	@WrapOperation(
 		method = "extractRenderState",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
+		at = @At(
+			value = "INVOKE",
+			//? if >=26.4 {
+			/*target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
+			*///? } else
+			target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"
+		)
 	)
-	private void wrapScreenRender(ChatScreen instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, Operation<Void> original) {
-		ChatAnimation.wrap(graphics, calculateDisplacement(), () -> original.call(instance, graphics, mouseX, mouseY, delta));
+	private void wrapScreenRender(ChatScreen instance, GuiGraphicsExtractor graphics, /*? if <26.4 {*/  int mouseX, int mouseY, float delta, /*?}*/ Operation<Void> original) {
+		ChatAnimation.wrap(graphics, calculateDisplacement(), () -> original.call(instance, graphics/*? if <26.4 {*/ , mouseX, mouseY, delta/*?}*/));
 	}
 
 	//? if <= 1.21.5 {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.6
+
+- Add 26.4 support
+
 ## 1.3.5
 
 - Add Italian translation ([#35](https://github.com/Ezzenix/ChatAnimation/pull/35))

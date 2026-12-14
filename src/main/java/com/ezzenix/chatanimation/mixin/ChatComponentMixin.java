@@ -49,7 +49,7 @@ public class ChatComponentMixin {
 		STORE WHEN LAST MESSAGE WAS ADDED
 	 */
 
-	//? >=26.1 {
+	//? if >=26.1 {
 	@Inject(method = "addMessage", at = @At("TAIL"))
 	private void addMessage(Component contents, MessageSignature signature, net.minecraft.client.multiplayer.chat.GuiMessageSource source, net.minecraft.client.multiplayer.chat.GuiMessageTag tag, CallbackInfo ci) {
 	//? } else {
@@ -63,21 +63,21 @@ public class ChatComponentMixin {
 		CHAT OFFSET
 	 */
 
-	//? <=1.20.4 {
+	//? if <=1.20.4 {
 	/*@WrapMethod(method = "extractRenderState")
 	private void wrapRender(GuiGraphicsExtractor guiGraphics, int tickCount, int mouseX, int mouseY, Operation<Void> original) {
 		ChatAnimation.wrap(guiGraphics, calculateDisplacement(), () -> original.call(guiGraphics, tickCount, mouseX, mouseY));
 	}
 	*///? }
 
-    //? >=1.20.5 && <=1.21.10 {
+    //? if >=1.20.5 && <=1.21.10 {
     /*@WrapMethod(method = "extractRenderState")
 	private void wrapRender(GuiGraphicsExtractor guiGraphics, int tickCount, int mouseX, int mouseY, boolean focused, Operation<Void> original) {
 		ChatAnimation.wrap(guiGraphics, calculateDisplacement(), () -> original.call(guiGraphics, tickCount, mouseX, mouseY, focused));
 	}
     *///? }
 
-    //? 1.21.11 {
+    //? if 1.21.11 {
 	/*@WrapOperation(
 		method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIIZZ)V",
 		at = @At(
@@ -90,8 +90,11 @@ public class ChatComponentMixin {
 	}
     *///? }
 
-	//? >=26.1 {
+	//? if >=26.1 {
 	@WrapOperation(
+		//? if >=26.4 {
+		/*method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+		*///? } else
 		method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
 		at = @At(
 			value = "INVOKE",
@@ -107,7 +110,7 @@ public class ChatComponentMixin {
 		OPACITY FADING
 	 */
 
-	//? <=1.21.5 {
+	//? if <=1.21.5 {
 	/*@ModifyVariable(method = "extractRenderState", at = @At("STORE"), ordinal = 3)
 	private double modifyChatOpacity(double original, @Local GuiMessage.Line line) {
 		float age = TimestampedMessageLine.age(line);
@@ -116,7 +119,7 @@ public class ChatComponentMixin {
 	}
 	*///? }
 
-	//? >=1.21.6 {
+	//? if >=1.21.6 {
 	@ModifyVariable(method = "forEachLine", at = @At("STORE"), ordinal = 0)
 	private float modifyChatOpacity(float original, @Local GuiMessage.Line line) {
 		float age = TimestampedMessageLine.age(line);
